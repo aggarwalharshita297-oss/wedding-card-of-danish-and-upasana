@@ -1,0 +1,6 @@
+{
+  "name": "Danish & Upasana — Wedding Invitation",
+  "description": "Interactive heritage wedding invitation for Danish Gupta and Upasana Aggarwal (23 January 2027) with 3D carved doors, gold foil scratch card, countdown, couple toggle, illustrated itinerary, photo gallery, RSVP, venue map, and background music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

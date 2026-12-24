@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #faf3e7;
+  --color-paper: #f6ecdb;
+  --color-rani: #c22764;
+  --color-rani-dark: #9c1d4f;
+  --color-gold: #c99a3b;
+  --color-gold-light: #e7c979;
+  --color-ink: #4a2e2b;
+  --color-ink-soft: #7b5d56;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #efe6d8;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    color: #4a2e2b;
+    background-color: #efe6d8;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.font-devanagari {
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* Soft cream heritage paper wash */
+.paper-surface {
+  background-color: #faf3e7;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 250, 240, 0.85), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(235, 214, 190, 0.45), transparent 50%);
+}
+
+/* Door opening 3D perspective */
+.door-perspective {
+  perspective: 1600px;
+}
+
+.door-leaf {
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.9s;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+}
+
+.door-open .door-leaf-left {
+  transform: rotateY(-104deg);
+}
+
+.door-open .door-leaf-right {
+  transform: rotateY(104deg);
+}
+
+/* Shimmering seal on doors */
+@keyframes sealPulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(132, 68, 22, 0.25), 0 0 0 0 rgba(250, 243, 231, 0.65);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(132, 68, 22, 0.3), 0 0 0 10px rgba(250, 243, 231, 0);
+  }
+}
+
+.seal-glow {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+/* Scroll reveal animation */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1), transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Twinkle sparkle stars on Thank You card */
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.star-twinkle {
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+
+.star-twinkle-delay {
+  animation: twinkleStar 3.1s ease-in-out 0.7s infinite;
+}
+
+/* Gentle pulse ring for map pin */
+@keyframes pinRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.map-pin-ripple {
+  animation: pinRipple 2.2s ease-out infinite;
+}
+
+/* Hide horizontal scrollbar on swipe gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Confetti drop animation */
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 35px), 340px, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  animation: confettiFall var(--dur, 2.6s) cubic-bezier(0.16, 0.72, 0.38, 1) var(--delay, 0s) forwards;
+}
+
+@keyframes soundBar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar-1 {
+  animation: soundBar 0.9s ease-in-out infinite;
+}
+.sound-bar-2 {
+  animation: soundBar 0.9s ease-in-out 0.2s infinite;
+}
+.sound-bar-3 {
+  animation: soundBar 0.9s ease-in-out 0.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .seal-glow,
+  .star-twinkle,
+  .star-twinkle-delay,
+  .map-pin-ripple,
+  .confetti-piece,
+  .sound-bar-1,
+  .sound-bar-2,
+  .sound-bar-3 {
+    animation: none !important;
+  }
+}
